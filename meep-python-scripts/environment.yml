@@ -6,6 +6,7 @@ dependencies:
   - pymeep
   - matplotlib
   - pillow
+  - scipy
   - typer
   - jupyterlab
   - nbclient

@@ -20,7 +20,13 @@ app = typer.Typer(add_completion=False)
 
 HERE = Path(__file__).resolve().parent
 GIF_DIR = HERE / "gifs"
-NOT_EXAMPLES = {"common", "make_gif", "make_notebooks", "test_examples"}
+NOT_EXAMPLES = {
+    "common",
+    "make_gif",
+    "make_goos_hanchen_gif",
+    "make_notebooks",
+    "test_examples",
+}
 
 
 def example_names() -> list[str]:
