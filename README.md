@@ -4,6 +4,19 @@ Here is a set of SCHEME scripts to perform Finite-Difference Time Domain (FDTD) 
 
 There's a few coding tricks use to generate sub-single cycle pulses, which are quite interesting to show carrier-enveloppe phase, and also to generate an extended gaussian source (plane waves tend to leak at the edges and do not make good pictorial examples.)
 
+## Python version
+
+All the examples are also available in Python, in [`meep-python-scripts`](meep-python-scripts), with new ones: total external reflection on an X-ray mirror, resonant tunnelling, and the Goos-Hanchen shift. To make an animated GIF of a simulation:
+
+```
+cd meep-python-scripts
+conda env create -f environment.yml
+conda activate meep
+python make_gif.py prisme
+```
+
+See the [README](meep-python-scripts/README.md) of that folder for the other options. The rest of this page is about the original Scheme scripts.
+
 ## Usage
 To run these scripts, download them (`git clone https://github.com/awojdyla/meep_fdtd_examples` in you terminal), and run them in the terminal after having installed [MEEP](https://meep.readthedocs.io/en/latest/Installation/#installation-on-linux) (Linux, or if you're courageous Mac. The [Windows 10 Linux subsystem](https://docs.microsoft.com/en-us/windows/wsl/install-win10) should work too.)
 
