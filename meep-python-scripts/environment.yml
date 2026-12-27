@@ -1,0 +1,13 @@
+name: meep
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pymeep
+  - matplotlib
+  - pillow
+  - typer
+  - jupyterlab
+  - nbclient
+  - nbformat
+  - pytest
