@@ -22,6 +22,7 @@ HERE = Path(__file__).resolve().parent
 GIF_DIR = HERE / "gifs"
 NOT_EXAMPLES = {
     "common",
+    "make_blazed_grating_gif",
     "make_gif",
     "make_goos_hanchen_gif",
     "make_notebooks",

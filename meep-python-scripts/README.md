@@ -1,9 +1,13 @@
 # Python version of the examples
 
-Python ports of the Scheme scripts of this repository, and three new examples:
+Python ports of the Scheme scripts of this repository, and seven new examples:
 
 - `total_external_reflection.py`: an X-ray mirror, below and above its critical angle
 - `resonant_tunneling.py`: light crosses a double barrier that is opaque when it is in one piece
+- `blazed_grating.py`: an X-ray grating used in the right and in the wrong direction
+- `zone_plate.py`: a one-dimensional X-ray zone plate with ten zones, which shift the phase
+- `zone_plate_binary.py`: the same zone plate with opaque and transparent zones
+- `elliptical_mirror.py`: elliptical X-ray mirrors that send a pulse from one focus to the other
 - `goos_hanchen.py`: total reflection displaces the beam and shifts the TE/TM phase
 
 The other scripts have the same names as the `.ctl` files.
@@ -33,6 +37,12 @@ Follow the TE/TM phase and the polarization of the pulse during the Goos-Hanchen
 python make_goos_hanchen_gif.py
 ```
 
+Show how much light the blazed grating sends in each direction:
+
+```
+python make_blazed_grating_gif.py
+```
+
 Make a notebook with the explanation, the geometry, snapshots and the animation, in `notebooks/`:
 
 ```
@@ -58,3 +68,12 @@ The new examples were compared with the Fresnel and transfer-matrix formulas, av
 | Goos-Hanchen shift, TE (wavelengths) | 0.30 | 0.32 |
 | Goos-Hanchen shift, TM (wavelengths) | 1.49 | 1.56 |
 | Goos-Hanchen example, TE/TM phase | 88.7 degrees | 87.6 degrees |
+| Blazed grating, first order | 63% | 64% |
+| Same grating turned around, first order | 15% | 16% |
+| Zone plate, size of the focus (wavelengths) | 0.97 | 1.05 |
+| Zone plate, light in the focus | 41% | 37% |
+| Binary zone plate, size of the focus (wavelengths) | 1.16 | 1.16 |
+| Binary zone plate, intensity at the focus (relative to the beam) | 5.7 | 5.8 |
+| Elliptical mirrors, size of the focus (wavelengths) | 0.68 | 0.66 |
+
+For the grating, the theory is a separate calculation of one groove with periodic boundaries.
