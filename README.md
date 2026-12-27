@@ -6,7 +6,7 @@ There's a few coding tricks use to generate sub-single cycle pulses, which are q
 
 ## Python version
 
-All the examples are also available in Python, in [`meep-python-scripts`](meep-python-scripts), with new ones: total external reflection on an X-ray mirror, resonant tunnelling, and the Goos-Hanchen shift. To make an animated GIF of a simulation:
+All the examples are also available in Python, in [`meep-python-scripts`](meep-python-scripts), with new ones: total external reflection on an X-ray mirror, resonant tunnelling, the Goos-Hanchen shift, a blazed grating and a zone plate. To make an animated GIF of a simulation:
 
 ```
 cd meep-python-scripts
