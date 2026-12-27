@@ -113,7 +113,9 @@ def record(
         data = sim.get_array(
             component=component, center=mp.Vector3(), size=cell, frequency=frequency
         )
-        return _resize(np.real(data), example.max_pixels)
+        if component == mp.Dielectric:
+            data = 1 + np.abs(data - 1)  # also shows absorbers and indices below 1
+        return _resize(data, example.max_pixels)
 
     sim.init_sim()
     movie = Movie(
@@ -161,7 +163,7 @@ def save_gif(movie: Movie, path: Path | str, fps: int = 20) -> Path:
     black = FIELD_LEVELS * EPS_LEVELS
     white = black + 1
 
-    eps = np.abs(movie.epsilon - 1)  # vacuum stays white
+    eps = movie.epsilon - 1  # vacuum stays white
     eps_level = np.rint((EPS_LEVELS - 1) * eps / max(eps.max(), 1e-9)).astype(np.uint8)
     panels = {
         label: np.rint((movie.normalized(label) + 1) * (FIELD_LEVELS - 1) / 2).astype(
@@ -237,9 +239,7 @@ def plot_snapshots(movie: Movie, count: int = 4) -> Figure:
         for ax, pick in zip(row, picks):
             style: dict[str, Any] = {"origin": "lower", "extent": movie.extent}
             ax.imshow(data[pick], cmap=DKBLUERED, vmin=-1, vmax=1, **style)
-            ax.imshow(
-                np.abs(movie.epsilon - 1), cmap="gray_r", alpha=EPS_DARKENING, **style
-            )
+            ax.imshow(movie.epsilon - 1, cmap="gray_r", alpha=EPS_DARKENING, **style)
             ax.set_title(f"{label}, t = {movie.times[pick]:.1f}", fontsize=10)
     return fig
 
