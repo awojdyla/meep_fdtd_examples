@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import matplotlib.pyplot as plt
 import meep as mp
 import numpy as np
 import pytest
@@ -9,6 +10,7 @@ from PIL import Image
 
 from common import parse_parameters, record, save_gif
 from make_gif import example_names, load_example
+from make_notebooks import build_notebook
 
 mp.verbosity(0)
 SCHEME_DIR = Path(__file__).resolve().parents[1]
@@ -25,6 +27,18 @@ def test_example_gives_a_gif(name: str, tmp_path: Path) -> None:
     assert all(np.abs(frames).max() > 0 for frames in movie.fields.values())
     with Image.open(save_gif(movie, tmp_path / "test.gif")) as gif:
         assert gif.n_frames > 1
+
+
+@pytest.mark.parametrize("name", example_names())
+def test_notebook_draws_the_geometry(name: str) -> None:
+    cells = [c.source for c in build_notebook(name).cells if c.cell_type == "code"]
+    namespace: dict[str, object] = {}
+    for source in cells[:4]:  # setup, simulation, example, geometry
+        source = source.replace(
+            "sim = build_simulation()", "sim = build_simulation(resolution=8)"
+        )
+        exec(source, namespace)
+    plt.close("all")
 
 
 def test_parse_parameters_converts_values() -> None:

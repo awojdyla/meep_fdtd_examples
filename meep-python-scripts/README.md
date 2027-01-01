@@ -1,6 +1,6 @@
 # Python version of the examples
 
-Python ports of the Scheme scripts of this repository, and seven new examples:
+Python ports of the Scheme scripts of this repository, and nine new examples:
 
 - `total_external_reflection.py`: an X-ray mirror, below and above its critical angle
 - `resonant_tunneling.py`: light crosses a double barrier that is opaque when it is in one piece
@@ -8,6 +8,8 @@ Python ports of the Scheme scripts of this repository, and seven new examples:
 - `zone_plate.py`: a one-dimensional X-ray zone plate with ten zones, which shift the phase
 - `zone_plate_binary.py`: the same zone plate with opaque and transparent zones
 - `elliptical_mirror.py`: elliptical X-ray mirrors that send a pulse from one focus to the other
+- `undulator.py`: radiation of a relativistic electron in an undulator
+- `cherenkov.py`: a charge faster than light in glass, and a slower one
 - `goos_hanchen.py`: total reflection displaces the beam and shifts the TE/TM phase
 
 The other scripts have the same names as the `.ctl` files.
@@ -75,5 +77,8 @@ The new examples were compared with the Fresnel and transfer-matrix formulas, av
 | Binary zone plate, size of the focus (wavelengths) | 1.16 | 1.16 |
 | Binary zone plate, intensity at the focus (relative to the beam) | 5.7 | 5.8 |
 | Elliptical mirrors, size of the focus (wavelengths) | 0.68 | 0.66 |
+| Cherenkov radiation, angle of the light | 42.2 degrees | 42.4 degrees |
+| Undulator, wavelength forward | 0.583 | 0.553 (0.571 with a finer grid) |
+| Undulator, wavelength backward | 16.6 | 16.4 |
 
 For the grating, the theory is a separate calculation of one groove with periodic boundaries.

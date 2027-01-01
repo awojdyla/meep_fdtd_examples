@@ -33,6 +33,7 @@ sys.path.insert(0, "..")
 from IPython.display import Image
 
 from common import Example, plot_snapshots, record, save_gif
+{local_imports}
 
 mp.verbosity(0)"""
 
@@ -61,22 +62,31 @@ def build_notebook(name: str) -> nbformat.NotebookNode:
     source = (HERE / f"{name}.py").read_text()
     tree = ast.parse(source)
     title, _, description = (ast.get_docstring(tree) or name).partition("\n")
-    code = {type(node): ast.get_source_segment(source, node) for node in tree.body}
+    lines = source.splitlines()
+    import_nodes = [n for n in tree.body if isinstance(n, ast.Import | ast.ImportFrom)]
+    # Everything between the imports and EXAMPLE: constants, helpers, simulation
+    example = tree.body[-1]
+    first, last = import_nodes[-1].end_lineno, example.lineno - 1
+    definitions = "\n".join(lines[first:last])
     imports = "\n".join(
-        f"import {alias.name}" + (f" as {alias.asname}" if alias.asname else "")
-        for node in tree.body
+        ast.get_source_segment(source, node)
+        for node in import_nodes
         if isinstance(node, ast.Import)
-        for alias in node.names
+    )
+    local_imports = "\n".join(
+        ast.get_source_segment(source, node)
+        for node in import_nodes
+        if isinstance(node, ast.ImportFrom) and node.module != "common"
     )
     links = f"Python script: [{name}.py](../{name}.py)."
     if (HERE.parent / f"{name}.ctl").exists():
         links += f" Original Scheme script: [{name}.ctl](../../{name}.ctl)."
     cells = [
         new_markdown_cell(f"# {title.rstrip('.')}\n\n{description.strip()}\n\n{links}"),
-        new_code_cell(SETUP.format(imports=imports)),
+        new_code_cell(SETUP.format(imports=imports, local_imports=local_imports)),
         new_markdown_cell("## Simulation"),
-        new_code_cell(code[ast.FunctionDef]),
-        new_code_cell(code[ast.Assign]),
+        new_code_cell(definitions.strip()),
+        new_code_cell(ast.get_source_segment(source, example)),
         new_markdown_cell(
             "## Geometry\n\nSources are in red, absorbing boundaries are hatched. "
             "To change a parameter, pass it to `build_simulation`; a lower "

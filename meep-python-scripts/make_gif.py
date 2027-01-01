@@ -26,6 +26,7 @@ NOT_EXAMPLES = {
     "make_gif",
     "make_goos_hanchen_gif",
     "make_notebooks",
+    "moving_charge",
     "test_examples",
 }
 
